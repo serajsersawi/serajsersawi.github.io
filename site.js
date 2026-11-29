@@ -86,6 +86,7 @@
         var img = link.querySelector('img');
         boxImg.src = link.getAttribute('href');
         boxImg.alt = img ? img.alt : '';
+        boxClose.setAttribute('aria-label', root.lang === 'ar' ? 'إغلاق' : 'Close');
         box.hidden = false;
         boxClose.focus();
       }
