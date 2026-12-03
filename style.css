@@ -132,6 +132,16 @@ p { font-size: 18px; line-height: 1.6; color: var(--muted); margin: 0; }
 .social a:hover { color: var(--accent); }
 .social svg { width: 22px; height: 22px; }
 
+/* "Buy me a coffee" pill under the social icons. 44px tall for easy tapping on phones. */
+.support {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
+  min-height: 44px; padding: 0 18px; box-sizing: border-box;
+  font-size: 15px; color: var(--muted); text-decoration: none;
+  border: 1px solid var(--line); border-radius: 999px;
+}
+.support:hover { color: var(--accent); border-color: var(--accent); }
+.support svg { width: 20px; height: 20px; flex: none; }
+
 /* ---------- Right column: sections ---------- */
 .section { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
 .section h2 {
