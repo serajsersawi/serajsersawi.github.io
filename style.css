@@ -287,7 +287,7 @@ p { font-size: 18px; line-height: 1.6; color: var(--muted); margin: 0; }
 
 /* ---------- Language switch, top corner (top-right in English, top-left in Arabic) ---------- */
 .lang-switch {
-  position: absolute; top: 18px; inset-inline-end: 18px;
+  position: fixed; top: 18px; inset-inline-end: 18px;
   font: inherit; font-size: 15px; color: var(--fg);
   cursor: pointer;
   /* Sits on top of the photo header on wide screens, so keep it above it and
@@ -303,7 +303,7 @@ p { font-size: 18px; line-height: 1.6; color: var(--muted); margin: 0; }
 /* ---------- Site navigation, the opposite top corner (top-left in English, top-right in Arabic).
    Same soft pill as the language switch. Links are 40px tall for easy tapping on phones. ---------- */
 .site-nav {
-  position: absolute; top: 18px; inset-inline-start: 18px; z-index: 10;
+  position: fixed; top: 18px; inset-inline-start: 18px; z-index: 10;
   display: flex; padding: 0 4px;
   background: color-mix(in srgb, var(--bg) 70%, transparent);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
@@ -318,6 +318,18 @@ p { font-size: 18px; line-height: 1.6; color: var(--muted); margin: 0; }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 :lang(ar) .site-nav a { font-size: 14px; }
 @media (max-width: 360px) { .site-nav a { padding: 0 9px; } }
+
+/* Both top pills stay pinned while scrolling. site.js adds .bar-hidden to <html> while the
+   visitor scrolls down (so they don't cover the text) and removes it as soon as they scroll up. */
+.site-nav, .lang-switch { transition: transform .25s ease, opacity .25s ease; }
+.bar-hidden .site-nav, .bar-hidden .lang-switch {
+  transform: translateY(-80px); opacity: 0; pointer-events: none;
+}
+/* Keyboard users tabbing to a hidden pill bring it back. */
+.bar-hidden .site-nav:focus-within, .bar-hidden .lang-switch:focus-visible {
+  transform: none; opacity: 1; pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) { .site-nav, .lang-switch { transition: none; } }
 
 /* Arabic: letter-spacing breaks the joined letters, and there is no uppercase */
 :lang(ar) .kicker, :lang(ar) .section h2 {

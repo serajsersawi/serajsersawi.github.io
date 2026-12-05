@@ -70,6 +70,21 @@
       });
     }
 
+    // Top bar (navigation + language pills): pinned to the screen, hidden while scrolling
+    // down so it doesn't cover the text, shown again as soon as the visitor scrolls up.
+    var lastY = window.scrollY, ticking = false;
+    function updateBar() {
+      var y = Math.max(0, window.scrollY), delta = y - lastY;
+      if (y < 80) root.classList.remove('bar-hidden');
+      else if (delta > 8) root.classList.add('bar-hidden');
+      else if (delta < -8) root.classList.remove('bar-hidden');
+      if (Math.abs(delta) > 8 || y < 80) lastY = y;
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
+    }, { passive: true });
+
     // Lightbox: clicking a photo in a .timeline-gallery opens it full-size in
     // an overlay on the page, instead of navigating to the image file.
     var galleryLinks = document.querySelectorAll('.timeline-gallery a');
