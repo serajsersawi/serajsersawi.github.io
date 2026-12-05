@@ -21,9 +21,9 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/amiri-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=23">
-<link rel="stylesheet" href="style.css?v=23">
-<script src="site.js?v=23"></script>
+<link rel="stylesheet" href="fonts/fonts.css?v=24">
+<link rel="stylesheet" href="style.css?v=24">
+<script src="site.js?v=24"></script>
 </head>
 <body>
 <!--
@@ -35,9 +35,13 @@
   - When an upcoming event happens, move its <li> down into the Past timeline.
 -->
 <button class="lang-switch" type="button" id="lang-switch"></button>
+<nav class="site-nav" aria-label="Site" data-i18n-aria-label="siteNavLabel">
+  <a href="index.html" data-i18n="siteHome">Home</a>
+  <a href="bio.html" data-i18n="siteBio">Bio</a>
+  <a href="events.html" data-i18n="siteEvents" aria-current="page">Events</a>
+</nav>
 <main>
   <header class="intro">
-    <a class="back-link" href="index.html" data-i18n="back">← Home</a>
     <p class="kicker" data-i18n="kicker">Events</p>
     <h1><a href="index.html">Sarraj Alsersawi</a></h1>
     <p class="name-ar" lang="ar">سراج السرساوي</p>
@@ -199,6 +203,25 @@
             </a>
           </div>
         </li>
+        <li>
+          <div class="timeline-date" data-i18n="past7Date">March 2024</div>
+          <h3 data-i18n="past7Title">Maqam at the Cairo Opera House</h3>
+          <p data-i18n="past7Text">Sarraj flew from Ireland to join Maqam, his band from Gaza, for its first
+            concert in Egypt, at the Cairo Opera House on 25 March, organised with the Embassy of the
+            State of Palestine. The concert was an attempt to revive the band after the war on Gaza scattered its members.</p>
+          <a href="https://www.alaraby.co.uk/entertainment_media/%D9%81%D8%B1%D9%82%D8%A9-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%85-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1" target="_blank" rel="noopener"
+            data-i18n="past7Link">Read about the concert (Arabic) →</a>
+          <div class="timeline-gallery">
+            <a href="images/maqam-cairo-1.jpg">
+              <img src="images/thumbs/maqam-cairo-1.jpg" alt="Maqam taking a bow on the Cairo Opera House stage, under a screen showing Jerusalem"
+                data-i18n-alt="past7Photo1Alt" loading="lazy">
+            </a>
+            <a href="images/maqam-cairo-2.jpg">
+              <img src="images/thumbs/maqam-cairo-2.jpg" alt="A singer performing with two oud players during Maqam's concert in Cairo"
+                data-i18n-alt="past7Photo2Alt" loading="lazy">
+            </a>
+          </div>
+        </li>
       </ol>
     </section>
   </div>
@@ -209,7 +232,6 @@
   var AR = {
     pageTitle: 'الفعاليات — سراج السرساوي',
     description: 'الفعاليات القادمة وسجل المشاركات السابقة لسراج السرساوي.',
-    back: 'الرئيسية →',
     kicker: 'الفعاليات',
     summary: 'الحفلات القادمة، وسجل الحفلات والجولات والمشاركات السابقة.',
     upcomingTitle: 'قريبًا',
@@ -255,7 +277,17 @@
     past5Video: 'شاهد «بيلا تشاو» ←',
     past5Photo2Alt: 'سراج يعزف على العود على المسرح بجانب لافتة PCRF إيطاليا والعلم الفلسطيني',
     past5Photo1Alt: 'ملصق حفل سراج السرساوي في Sparwasser بروما، 10 يناير، بالتعاون مع PCRF إيطاليا',,
-    coffee: 'ادعمني بفنجان قهوة'
+    coffee: 'ادعمني بفنجان قهوة',
+    past7Date: 'مارس 2024',
+    past7Title: 'فرقة مقام في دار الأوبرا المصرية',
+    past7Text: 'سافر سراج من أيرلندا لينضم إلى فرقته الغزّية مقام في أول حفل لها في مصر، على مسرح دار الأوبرا المصرية في 25 مارس، بالتعاون مع سفارة دولة فلسطين، في محاولة لإحياء الفرقة بعد أن شتّتت الحرب على غزة أعضاءها.',
+    past7Link: 'اقرأ عن الحفل ←',
+    past7Photo1Alt: 'أعضاء فرقة مقام يحيّون الجمهور على مسرح دار الأوبرا المصرية، وخلفهم شاشة تعرض صورة القدس',
+    past7Photo2Alt: 'مغنٍّ يؤدي مع عازفَي عود خلال حفل فرقة مقام في القاهرة',
+    siteNavLabel: 'الموقع',
+    siteHome: 'الرئيسية',
+    siteBio: 'السيرة',
+    siteEvents: 'الفعاليات'
   };
 </script>
 </body>

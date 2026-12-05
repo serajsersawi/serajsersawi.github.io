@@ -21,9 +21,9 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/amiri-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=23">
-<link rel="stylesheet" href="style.css?v=23">
-<script src="site.js?v=23"></script>
+<link rel="stylesheet" href="fonts/fonts.css?v=24">
+<link rel="stylesheet" href="style.css?v=24">
+<script src="site.js?v=24"></script>
 </head>
 <body>
 <!--
@@ -34,9 +34,13 @@
     and add an Arabic entry with that name to the AR list.
 -->
 <button class="lang-switch" type="button" id="lang-switch"></button>
+<nav class="site-nav" aria-label="Site" data-i18n-aria-label="siteNavLabel">
+  <a href="index.html" data-i18n="siteHome">Home</a>
+  <a href="bio.html" data-i18n="siteBio" aria-current="page">Bio</a>
+  <a href="events.html" data-i18n="siteEvents">Events</a>
+</nav>
 <main class="keffiyeh-dividers">
   <header class="intro">
-    <a class="back-link" href="index.html" data-i18n="back">← Home</a>
     <p class="kicker" data-i18n="kicker">Biography</p>
     <h1><a href="index.html">Sarraj Alsersawi</a></h1>
     <p class="name-ar" lang="ar">سراج السرساوي</p>
@@ -149,8 +153,10 @@
         <figcaption data-i18n="maqamCaption">Maqam in the studio, with Sarraj holding the oud.</figcaption>
       </figure>
       <p data-i18n="maqam2">Like many of Sarraj's plans, the band did not survive the atrocities that
-        befell Gaza in 2023.</p>
+        befell Gaza in 2023. In March 2024 Sarraj flew from Ireland to Cairo to try to revive it, and
+        Maqam gave its first concert in Egypt, at the Cairo Opera House.</p>
       <p class="link-row">
+        <a href="https://www.alaraby.co.uk/entertainment_media/%D9%81%D8%B1%D9%82%D8%A9-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%85-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1" target="_blank" rel="noopener" data-i18n="maqamCairoLink">The Cairo concert (Arabic) →</a>
         <a href="https://www.youtube.com/watch?v=y0-keurhUt8" target="_blank" rel="noopener" data-i18n="maqamVideo">Watch a Maqam video →</a>
         <a href="https://www.youtube.com/@maqamGaza" target="_blank" rel="noopener" data-i18n="maqamYT">Maqam on YouTube →</a>
         <a href="https://www.instagram.com/maqamgaza/" target="_blank" rel="noopener" data-i18n="maqamIG">Maqam on Instagram →</a>
@@ -246,7 +252,6 @@
   var AR = {
     pageTitle: 'السيرة الذاتية — سراج السرساوي',
     description: 'السيرة الذاتية لسراج السرساوي، عازف عود ومهندس فلسطيني.',
-    back: 'الرئيسية →',
     kicker: 'السيرة الذاتية',
     summary: 'عازف عود ومهندس فلسطيني، وُلد في غزة عام 1998 ويقيم في أيرلندا.',
     familyTitle: 'النشأة',
@@ -275,10 +280,11 @@
     youngComposerCaption: 'سراج على المسرح مع العود، 2019.',
     youngComposerLink: 'اقرأ عن الألبوم ←',
     maqam1: 'في عام 2022 أسّس سراج مع أصدقائه وزملائه من المعهد فرقة مقام، وهي فرقة فلسطينية من قطاع غزة تهتم بالموسيقى العربية الكلاسيكية، وتقدّم مقطوعات آلية وغنائية بأسلوب متطوّر وعصري، وتعتني بهويتها الموسيقية من خلال توزيع المقطوعات الموسيقية والغنائية.',
-    maqam2: 'وكحال كثير من خطط سراج، لم تنجُ الفرقة من الفظائع التي حلّت بغزة عام 2023.',
+    maqam2: 'وكحال كثير من خطط سراج، لم تنجُ الفرقة من الفظائع التي حلّت بغزة عام 2023. وفي مارس 2024 سافر سراج من أيرلندا إلى القاهرة في محاولة لإحيائها، فقدّمت مقام أول حفل لها في مصر على مسرح دار الأوبرا المصرية.',
     maqamPhotoAlt: 'أعضاء فرقة مقام الأربعة في الاستوديو مع العود والدرامز والقانون',
     maqamCaption: 'فرقة مقام في الاستوديو، وسراج يحمل العود.',
     orchestraVideo: 'شاهد أداء أوركسترا غزة ←',
+    maqamCairoLink: 'عن حفل القاهرة ←',
     maqamVideo: 'شاهد فيديو لفرقة مقام ←',
     maqamYT: 'مقام على يوتيوب ←',
     maqamIG: 'مقام على إنستغرام ←',
@@ -310,7 +316,11 @@
     irishTimesLink: '«فلسطيني في أيرلندا»، صحيفة آيرش تايمز ←',
     nextTitle: 'ما القادم',
     next1: 'في شتاء 2027 سيجول في وسط السويد عازفًا على العود مع <a href="https://ethno.se/ethno-on-the-road/" target="_blank" rel="noopener">Ethno on the Road</a>، الفرقة الجوّالة لملتقى «إثنو» الدولي للموسيقى الشعبية.',
-    coffee: 'ادعمني بفنجان قهوة'
+    coffee: 'ادعمني بفنجان قهوة',
+    siteNavLabel: 'الموقع',
+    siteHome: 'الرئيسية',
+    siteBio: 'السيرة',
+    siteEvents: 'الفعاليات'
   };
 </script>
 </body>

@@ -115,8 +115,6 @@ p { font-size: 18px; line-height: 1.6; color: var(--muted); margin: 0; }
 .button:hover { background: var(--accent); color: var(--bg); }
 
 /* Small link back to the home page */
-.back-link { display: inline-block; margin-bottom: 28px; font-size: 15px; color: var(--muted); text-decoration: none; }
-.back-link:hover { color: var(--accent); }
 
 /* Links under the name */
 .page-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 32px; }
@@ -289,7 +287,7 @@ p { font-size: 18px; line-height: 1.6; color: var(--muted); margin: 0; }
 
 /* ---------- Language switch, top corner (top-right in English, top-left in Arabic) ---------- */
 .lang-switch {
-  position: absolute; top: 20px; inset-inline-end: 24px;
+  position: absolute; top: 18px; inset-inline-end: 18px;
   font: inherit; font-size: 15px; color: var(--fg);
   cursor: pointer;
   /* Sits on top of the photo header on wide screens, so keep it above it and
@@ -298,9 +296,28 @@ p { font-size: 18px; line-height: 1.6; color: var(--muted); margin: 0; }
   background: color-mix(in srgb, var(--bg) 70%, transparent);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
-  border-radius: 999px; padding: 6px 16px;
+  border-radius: 999px; padding: 0 16px; min-height: 42px;
 }
 .lang-switch:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Site navigation, the opposite top corner (top-left in English, top-right in Arabic).
+   Same soft pill as the language switch. Links are 40px tall for easy tapping on phones. ---------- */
+.site-nav {
+  position: absolute; top: 18px; inset-inline-start: 18px; z-index: 10;
+  display: flex; padding: 0 4px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
+  border-radius: 999px;
+}
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px;
+  font-size: 15px; color: var(--fg); text-decoration: none;
+}
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); }
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+:lang(ar) .site-nav a { font-size: 14px; }
+@media (max-width: 360px) { .site-nav a { padding: 0 9px; } }
 
 /* Arabic: letter-spacing breaks the joined letters, and there is no uppercase */
 :lang(ar) .kicker, :lang(ar) .section h2 {

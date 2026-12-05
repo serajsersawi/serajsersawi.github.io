@@ -76,9 +76,9 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/amiri-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=23">
-<link rel="stylesheet" href="style.css?v=23">
-<script src="site.js?v=23"></script>
+<link rel="stylesheet" href="fonts/fonts.css?v=24">
+<link rel="stylesheet" href="style.css?v=24">
+<script src="site.js?v=24"></script>
 </head>
 <body>
 <!--
@@ -88,6 +88,11 @@
   - New line inside a paragraph: type <br> (or <br><br> for a blank line).
 -->
 <button class="lang-switch" type="button" id="lang-switch"></button>
+<nav class="site-nav" aria-label="Site" data-i18n-aria-label="siteNavLabel">
+  <a href="index.html" data-i18n="siteHome" aria-current="page">Home</a>
+  <a href="bio.html" data-i18n="siteBio">Bio</a>
+  <a href="events.html" data-i18n="siteEvents">Events</a>
+</nav>
 <div class="photo-header">
   <img src="images/header-oud.jpg" srcset="images/header-oud-960.jpg 960w, images/header-oud.jpg 1920w" sizes="100vw" fetchpriority="high" alt="Sarraj Alsersawi playing the oud" data-i18n-alt="headerAlt">
 </div>
@@ -296,7 +301,11 @@
     recent4Photo1Alt: 'عرض شرود في كنيسة All Saints والجمهور في المقاعد',
     recent4Photo2Alt: 'راقصة في قفزة بينما يعزف سراج على العود خلال عرض شرود',
     recentMore: 'كل الفعاليات ←',
-    coffee: 'ادعمني بفنجان قهوة'
+    coffee: 'ادعمني بفنجان قهوة',
+    siteNavLabel: 'الموقع',
+    siteHome: 'الرئيسية',
+    siteBio: 'السيرة',
+    siteEvents: 'الفعاليات'
   };
 </script>
 </body>
