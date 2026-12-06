@@ -239,21 +239,39 @@ p { font-size: 18px; line-height: 1.6; color: var(--muted); margin: 0; }
 .section > .timeline-gallery { margin: 14px 0; }
 @media (max-width: 480px) { .timeline-gallery img { width: 72px; height: 72px; } }
 
-/* Lightbox overlay for .timeline-gallery photos. */
+/* Photos page: square thumbnails, 3 across on phones, 4 on wider screens. */
+.photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+@media (min-width: 600px) { .photo-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; } }
+.photo-grid a { display: block; cursor: zoom-in; border-radius: 8px; overflow: hidden; background: var(--line); }
+.photo-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform .3s ease; }
+.photo-grid a:hover img { transform: scale(1.04); }
+
+/* Lightbox overlay for .timeline-gallery and .photo-grid photos:
+   the photo, its caption, and previous/next arrows when there's more than one. */
 .lightbox {
   position: fixed; inset: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: center;
-  padding: 32px;
-  background: rgba(0, 0, 0, .85);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 56px 16px 24px;
+  background: rgba(0, 0, 0, .9);
 }
 .lightbox[hidden] { display: none; }
-.lightbox img { max-width: 100%; max-height: 100%; border-radius: 6px; display: block; }
-.lightbox-close {
-  position: absolute; top: 16px; inset-inline-end: 20px;
-  font-size: 32px; line-height: 1; color: #fff;
-  background: transparent; border: 0; cursor: pointer; padding: 4px 8px;
+.lightbox img { max-width: 100%; max-height: calc(100% - 56px); border-radius: 6px; display: block; object-fit: contain; }
+.lightbox-caption {
+  max-width: 640px; margin: 12px 0 0; min-height: 2.6em;
+  color: #e8e4df; font-size: 14px; line-height: 1.5; text-align: center;
 }
-.lightbox-close:hover { color: var(--accent); }
+.lightbox-close, .lightbox-prev, .lightbox-next {
+  position: absolute; color: #fff; background: transparent; border: 0; cursor: pointer;
+  min-width: 44px; min-height: 44px; line-height: 1;
+}
+.lightbox-close { top: 8px; inset-inline-end: 8px; font-size: 32px; }
+.lightbox-prev, .lightbox-next { top: 50%; transform: translateY(-50%); font-size: 40px; padding: 0 6px; text-shadow: 0 0 8px rgba(0,0,0,.8); }
+.lightbox-prev { inset-inline-start: 4px; }
+.lightbox-next { inset-inline-end: 4px; }
+/* In Arabic, "previous" sits on the right, so flip the arrow glyphs. */
+:lang(ar) .lightbox-prev, :lang(ar) .lightbox-next { transform: translateY(-50%) scaleX(-1); }
+.lightbox-prev[hidden], .lightbox-next[hidden] { display: none; }
+.lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
 
 .video-frame { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
 .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -317,7 +335,12 @@ p { font-size: 18px; line-height: 1.6; color: var(--muted); margin: 0; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 :lang(ar) .site-nav a { font-size: 14px; }
-@media (max-width: 360px) { .site-nav a { padding: 0 9px; } }
+@media (max-width: 420px) {
+  .site-nav { inset-inline-start: 10px; top: 12px; padding: 0 2px; }
+  .site-nav a { padding: 0 8px; font-size: 14px; }
+  .lang-switch { inset-inline-end: 10px; top: 12px; padding: 0 12px; font-size: 14px; }
+}
+@media (max-width: 350px) { .site-nav a { padding: 0 6px; font-size: 13px; } .lang-switch { padding: 0 9px; } }
 
 /* Both top pills stay pinned while scrolling. site.js adds .bar-hidden to <html> while the
    visitor scrolls down (so they don't cover the text) and removes it as soon as they scroll up. */
